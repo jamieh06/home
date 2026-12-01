@@ -1,4 +1,4 @@
-/* back.js: the way back to Home, shared by Home, To Do, Calories (and later the Planner).
+/* back.js: the way back to Home, shared by Home, To Do, Calories and Ongoing (and later the Planner).
    One line in each page's <head>:  <script src="../home/back.js"></script>
    Home stores which app it opened (localStorage 'home.openedApp' = {path, at}); an app page reads it:
    - shows a small floating Home button, but only when that flag is there and this is the same session as Home
@@ -9,7 +9,7 @@
    Each installed web app has its own storage, so a separately installed To Do never has the flag. */
 (function () {
   'use strict';
-  var KEY = 'home.openedApp', SESSION = 'home.session', APPS = /\/(todo|calories|planner)\//, HOME = '../home/';
+  var KEY = 'home.openedApp', SESSION = 'home.session', APPS = /\/(todo|calories|planner|ongoing)\//, HOME = '../home/';
   var path = location.pathname, isHome = /\/home\/(index\.html)?$/.test(path), isApp = APPS.test(path);
 
   function read() {
