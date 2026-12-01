@@ -420,6 +420,40 @@ svg.ic { width: 1em; height: 1em; display: block; fill: none; stroke: currentCol
   .panel.cc { min-height: 150px; }
 }
 
+/* Ongoing, in two places that cost the agenda and the three tiles nothing:
+   - Mac dashboard: a glass pill in the header, beside the mode pill (the header's empty middle). The tile is hidden.
+   - tablet and phone (the page scrolls): a tile after the three, full width on a tablet, the last tile on a phone.
+   Signed out the pill hides like the mode pill, and the tile keeps one height either way. */
+.ochip {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 11px 0 6px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--text-1);
+  background: var(--round-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: 0 4px 14px rgba(12, 36, 92, .12), inset 0 .5px 0 rgba(255,255,255,.5);
+  transition: transform 140ms var(--ease-snap);
+}
+.ochip img { width: 20px; height: 20px; border-radius: 5px; flex: none; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.ochip b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ochip .ic { font-size: 13px; stroke-width: 2.2; color: var(--text-2); margin-left: -2px; }
+.ochip:active { transform: scale(.97); }
+.ochip:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 75%, transparent); outline-offset: 2px; }
+[data-auth="signed-out"] .ochip { display: none; }
+@media not all and (min-width: 1180px) and (min-height: 680px) { .ochip { display: none; } }
+@media (min-width: 1180px) and (min-height: 680px) { .board > .cc--wide { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .ochip { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(246, 246, 248, .96); } }
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) { .ochip { background: rgba(40, 40, 44, .96); } }
+@media (max-width: 700px) { .panel.cc.cc--wide { min-height: 116px; } }   /* signed in (with or without "gone quiet") and signed out alike */
+@media (min-width: 701px) {
+  .cc--wide .cc__body { flex-direction: row; align-items: baseline; align-content: center; justify-content: flex-start; flex-wrap: wrap; column-gap: 18px; }
+  .cc--wide .cc__sub { margin-top: 0; }
+}
+/* tablet: the plain .stats rule further down still asks for three rows here, which left two empty rows under the
+   tiles (unseen while they came last). One row, so Ongoing sits straight under them; the tiles themselves don't change. */
+@media (min-width: 701px) and (max-width: 1179.98px), (min-width: 701px) and (max-height: 679.98px) {
+  .board > .stats { grid-template-rows: auto; }
+}
+
 /* ---------- accessibility fallbacks (from the starter) ---------- */
 @media (prefers-reduced-transparency: reduce) {
   .panel, .acct, .dock, .dock__label, .mode, .sync { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -523,6 +557,7 @@ a.ag__row:hover { background: var(--hover); }
 .cc__body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
 .cc__big { font-size: clamp(46px, 7.4vh, 64px); font-weight: 700; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
 .cc__big small { font-size: .42em; font-weight: 600; letter-spacing: -0.01em; margin-left: 6px; color: var(--cc-text-2); }
+.cc__big .cc__and { margin-left: .26em; }     /* Ongoing's second number: "3 waiting, 2 paused" */
 .cc__t { margin-top: 6px; font-size: 16px; font-weight: 600; }
 .cc__sub { margin-top: 5px; font-size: 13px; color: var(--cc-text-2); }
 .cc__bar { margin-top: 12px; height: 6px; border-radius: 3px; background: var(--cc-track); overflow: hidden; }
@@ -814,6 +849,7 @@ a.nx:focus-visible, a.ag__row:focus-visible { outline: 3px solid color-mix(in sr
     </div>
     <div class="hdr__right">
       <span class="sync" data-field="sync" role="status" hidden></span>
+      <a class="ochip" href="../ongoing/" data-field="ochip" aria-label="Ongoing"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233a1580'/%3E%3Cstop offset='.55' stop-color='%236b2fc6'/%3E%3Cstop offset='1' stop-color='%23a163e4'/%3E%3C/linearGradient%3E%3CradialGradient id='h' cx='.8' cy='.1' r='.75'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='.3' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.40'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.14'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb23f'/%3E%3Cstop offset='1' stop-color='%23ff8a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' fill='url(%23b)'/%3E%3Crect width='192' height='192' fill='url(%23h)'/%3E%3Crect x='38' y='38' width='116' height='116' rx='26' fill='url(%23g)' stroke='%23fff' stroke-opacity='.55' stroke-width='2'/%3E%3Cg fill='%23fff'%3E%3Crect x='66' y='56' width='60' height='9' rx='4.5'/%3E%3Crect x='66' y='127' width='60' height='9' rx='4.5'/%3E%3C/g%3E%3Cpath d='M73 65h46c0 20-17 25-17 31s17 11 17 31H73c0-20 17-25 17-31s-17-11-17-31z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M80 72h32c-3 9-12 13-14 19h-4c-2-6-11-10-14-19zM78 121c3-8 12-12 18-13 6 1 15 5 18 13z' fill='%23fff'/%3E%3Ccircle cx='146' cy='146' r='27' fill='url(%23o)'/%3E%3Ccircle cx='146' cy='146' r='27' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='2.5'/%3E%3Cg fill='%23fff'%3E%3Crect x='135' y='133' width='7.5' height='26' rx='3.75'/%3E%3Crect x='149.5' y='133' width='7.5' height='26' rx='3.75'/%3E%3C/g%3E%3C/svg%3E" alt=""><span data-field="ochip-text">Ongoing</span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"></use></svg></a>
       <span class="mode" data-field="mode"><svg class="ic" aria-hidden="true"><use href="#i-sun" data-field="mode-icon"></use></svg><span data-field="mode-text"></span></span>
       <button class="acct" type="button" data-field="account" aria-label="Sign in" title="Sign in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 19.5c.9-3.4 3.7-5.2 7-5.2s6.1 1.8 7 5.2"></path></svg></button>
     </div>
@@ -863,10 +899,17 @@ a.nx:focus-visible, a.ag__row:focus-visible { outline: 3px solid color-mix(in sr
         <p class="cc__out">Sign in to see today</p>
       </a>
     </aside>
+    <!-- Ongoing's tile, for a tablet or phone (after the three tiles). On the Mac dashboard its numbers are the header pill instead. -->
+    <a class="panel rim cc cc--wide" href="../ongoing/" data-tile="ongoing" aria-label="Ongoing: things underway">
+      <div class="phead"><img class="phead__icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233a1580'/%3E%3Cstop offset='.55' stop-color='%236b2fc6'/%3E%3Cstop offset='1' stop-color='%23a163e4'/%3E%3C/linearGradient%3E%3CradialGradient id='h' cx='.8' cy='.1' r='.75'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='.3' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.40'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.14'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb23f'/%3E%3Cstop offset='1' stop-color='%23ff8a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' fill='url(%23b)'/%3E%3Crect width='192' height='192' fill='url(%23h)'/%3E%3Crect x='38' y='38' width='116' height='116' rx='26' fill='url(%23g)' stroke='%23fff' stroke-opacity='.55' stroke-width='2'/%3E%3Cg fill='%23fff'%3E%3Crect x='66' y='56' width='60' height='9' rx='4.5'/%3E%3Crect x='66' y='127' width='60' height='9' rx='4.5'/%3E%3C/g%3E%3Cpath d='M73 65h46c0 20-17 25-17 31s17 11 17 31H73c0-20 17-25 17-31s-17-11-17-31z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M80 72h32c-3 9-12 13-14 19h-4c-2-6-11-10-14-19zM78 121c3-8 12-12 18-13 6 1 15 5 18 13z' fill='%23fff'/%3E%3Ccircle cx='146' cy='146' r='27' fill='url(%23o)'/%3E%3Ccircle cx='146' cy='146' r='27' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='2.5'/%3E%3Cg fill='%23fff'%3E%3Crect x='135' y='133' width='7.5' height='26' rx='3.75'/%3E%3Crect x='149.5' y='133' width='7.5' height='26' rx='3.75'/%3E%3C/g%3E%3C/svg%3E" alt=""><span class="phead__name">Underway</span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"></use></svg></div>
+      <div class="cc__body"><div class="cc__big" data-field="big">–</div><p class="cc__sub" data-field="sub"></p></div>
+      <p class="cc__out">Sign in to see today</p>
+    </a>
   </div>
 </main>
 
-<!-- Dock: the three apps open in this tab; Careers is a claude.ai page, so it opens in a new one. The To Do badge matches the Tasks tile. -->
+<!-- Dock: the four apps open in this tab; Careers is a claude.ai page, so it opens in a new one. The To Do badge matches the Tasks tile.
+     The Ongoing icon is inline (an SVG data address, used again in its tile and header pill): purple hourglass for Waiting, orange pause for Paused, as in the Ongoing app. -->
 <nav class="dock" aria-label="Apps">
   <ul style="display:contents">
     <li class="dock__item">
@@ -880,6 +923,10 @@ a.nx:focus-visible, a.ag__row:focus-visible { outline: 3px solid color-mix(in sr
     <li class="dock__item">
       <a class="dock__btn" href="../planner/" aria-label="Planner" data-dock="planner"><img class="app-img" src="icons/planner.png?v=2" width="54" height="54" alt=""></a>
       <span class="dock__label" aria-hidden="true">Planner</span>
+    </li>
+    <li class="dock__item">
+      <a class="dock__btn" href="../ongoing/" aria-label="Ongoing" data-dock="ongoing"><img class="app-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233a1580'/%3E%3Cstop offset='.55' stop-color='%236b2fc6'/%3E%3Cstop offset='1' stop-color='%23a163e4'/%3E%3C/linearGradient%3E%3CradialGradient id='h' cx='.8' cy='.1' r='.75'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='.3' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.40'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.14'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb23f'/%3E%3Cstop offset='1' stop-color='%23ff8a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' fill='url(%23b)'/%3E%3Crect width='192' height='192' fill='url(%23h)'/%3E%3Crect x='38' y='38' width='116' height='116' rx='26' fill='url(%23g)' stroke='%23fff' stroke-opacity='.55' stroke-width='2'/%3E%3Cg fill='%23fff'%3E%3Crect x='66' y='56' width='60' height='9' rx='4.5'/%3E%3Crect x='66' y='127' width='60' height='9' rx='4.5'/%3E%3C/g%3E%3Cpath d='M73 65h46c0 20-17 25-17 31s17 11 17 31H73c0-20 17-25 17-31s-17-11-17-31z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M80 72h32c-3 9-12 13-14 19h-4c-2-6-11-10-14-19zM78 121c3-8 12-12 18-13 6 1 15 5 18 13z' fill='%23fff'/%3E%3Ccircle cx='146' cy='146' r='27' fill='url(%23o)'/%3E%3Ccircle cx='146' cy='146' r='27' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='2.5'/%3E%3Cg fill='%23fff'%3E%3Crect x='135' y='133' width='7.5' height='26' rx='3.75'/%3E%3Crect x='149.5' y='133' width='7.5' height='26' rx='3.75'/%3E%3C/g%3E%3C/svg%3E" width="54" height="54" alt=""></a>
+      <span class="dock__label" aria-hidden="true">Ongoing</span>
     </li>
     <li class="dock__item">
       <a class="dock__btn" href="https://claude.ai/artifact/B9VnERdY1kocKDYVPPXFcG" target="_blank" rel="noopener" aria-label="Careers" data-dock="careers"><img class="app-img" src="icons/careers.png" width="54" height="54" alt=""></a>
@@ -1070,12 +1117,14 @@ const glass = (() => {
      device and not in the doc). A weekly repeat is on a day when it is a whole number of weeks after its first
      date, not past `until` and the day is not in `skip`.
    - calorie_days (only days with food have a row) and calorie_settings.maintenance_kcal (empty = 1850).
+   - ongoing.doc.things[{state 'waiting'|'paused'|'aside'|'done'|'gone', movedAt ms, ...}] (one row per user).
+     Gone quiet = waiting or paused with 21+ whole days since movedAt; those are counted apart, not as waiting/paused.
    ============================================================ */
 (() => {
   const SB_URL = 'https://ajgymyqgthxaiqoniwbe.supabase.co';
   const SB_KEY = 'sb_publishable_5JI6nVkFUSISlmX1dntU8Q_QTJUGxR5';
   const SESSION_KEY = 'home.session', CACHE_KEY = 'home.cache';
-  const TZ = 'Europe/London', DEFAULT_MAINT = 1850, DATA_V = 2;
+  const TZ = 'Europe/London', DEFAULT_MAINT = 1850, DATA_V = 2, QUIET_DAYS = 21;
   const $ = (sel, root = document) => root.querySelector(sel);
   const field = (root, name) => $(`[data-field="${name}"]`, typeof root === 'string' ? $(`[data-tile="${root}"]`) : root);
   const num = n => Number(n).toLocaleString('en-GB');
@@ -1175,7 +1224,7 @@ const glass = (() => {
       if (res.status === 401 && attempt === 0) continue;       // token rejected: refresh once and retry
       if (res.status === 401) throw Object.assign(new Error('unauthorised'), { signedOut: false });
       if (res.status >= 500) throw Object.assign(new Error('http ' + res.status), { offline: true });   // server or gateway down: treat as offline
-      if (!res.ok) throw new Error('http ' + res.status);
+      if (!res.ok) throw Object.assign(new Error('http ' + res.status), { status: res.status });
       return res.json();
     }
   }
@@ -1231,11 +1280,27 @@ const glass = (() => {
     const kcal = Math.round(Number(row?.kcal) || 0), items = Math.round(Number(row?.items) || 0);
     return { v: DATA_V, day: today, kcal, maint, items, logged: !!row && (items > 0 || kcal > 0) };
   }
-  const LOADERS = { todo: loadTodo, planner: loadPlanner, calories: loadCalories };
+  // Ongoing: counts only. A missing table (404: it isn't set up yet) or no row reads as nothing underway, quietly.
+  async function loadOngoing(today) {
+    let rows;
+    try { rows = await get('ongoing?select=doc'); }
+    catch (e) { if (e.status === 404) return { v: DATA_V, day: today, waiting: 0, paused: 0, quiet: 0 }; throw e; }
+    const things = rows?.[0]?.doc?.things, now = Date.now();
+    let waiting = 0, paused = 0, quiet = 0;
+    for (const t of Array.isArray(things) ? things : []) {
+      if (!t || (t.state !== 'waiting' && t.state !== 'paused')) continue;
+      const moved = Number(t.movedAt);
+      if (Number.isFinite(moved) && Math.floor((now - moved) / 86400000) >= QUIET_DAYS) quiet++;
+      else if (t.state === 'waiting') waiting++;
+      else paused++;
+    }
+    return { v: DATA_V, day: today, waiting, paused, quiet };
+  }
+  const LOADERS = { todo: loadTodo, planner: loadPlanner, calories: loadCalories, ongoing: loadOngoing };
 
   /* ---------- state: what each source last got, and when ---------- */
-  const tiles = { todo: null, planner: null, calories: null };      // {data, t}
-  const failed = { todo: null, planner: null, calories: null };     // null | 'offline' | 'error'
+  const tiles = { todo: null, planner: null, calories: null, ongoing: null };      // {data, t}
+  const failed = { todo: null, planner: null, calories: null, ongoing: null };     // null | 'offline' | 'error'
   const cache = store.get(CACHE_KEY);
   if (cache && session && cache.uid === session.id) {
     for (const k of Object.keys(tiles)) if (cache[k]?.data?.day === londonToday() && cache[k].data.v === DATA_V) tiles[k] = cache[k];
@@ -1469,6 +1534,26 @@ const glass = (() => {
     tile.setAttribute('aria-label', `Planner: next deadline ${label}, ${n.title}`);
     dock('planner', 'Planner', 0);
   }
+  function paintOngoing() {
+    const x = tiles.ongoing?.data, tile = $('[data-tile="ongoing"]'), b = field(tile, 'big'), sub = field(tile, 'sub');
+    const chip = field(document, 'ochip'), chipText = field(document, 'ochip-text');
+    const label = t => { tile.setAttribute('aria-label', `Ongoing: ${t}`); chip.setAttribute('aria-label', `Ongoing: ${t}`); };
+    if (!x) {
+      big(b, '–'); setText(sub, failed.ongoing ? 'Couldn’t load Ongoing' : 'Loading');
+      chipText.replaceChildren(failed.ongoing ? 'Ongoing · couldn’t load' : 'Ongoing');
+      label('things underway'); dock('ongoing', 'Ongoing', 0); return;
+    }
+    if (!x.waiting && !x.paused && !x.quiet) {
+      big(b, 'None'); setText(sub, 'Nothing underway'); chipText.replaceChildren('Nothing underway');
+      label('nothing underway'); dock('ongoing', 'Ongoing', 0); return;
+    }
+    b.replaceChildren(String(x.waiting), el('small', null, 'waiting,'), el('span', 'cc__and', String(x.paused)), el('small', null, 'paused'));
+    setText(sub, x.quiet ? `${x.quiet} gone quiet` : '');
+    chipText.replaceChildren(el('b', null, String(x.waiting)), ' waiting, ', el('b', null, String(x.paused)), ' paused', ...(x.quiet ? [' · ', el('b', null, String(x.quiet)), ' gone quiet'] : []));
+    const words = `${x.waiting} waiting, ${x.paused} paused${x.quiet ? `, ${x.quiet} gone quiet` : ''}`;
+    label(words);
+    dock('ongoing', `Ongoing, ${words}`, 0);
+  }
   function paintNote() {
     const el_ = field(document, 'sync'), bad = Object.keys(failed).filter(k => failed[k]);
     if (!session || !bad.length) { el_.hidden = true; return; }
@@ -1478,7 +1563,7 @@ const glass = (() => {
     setText(el_, t); el_.hidden = false;
   }
   let paintedMin = -1;
-  const paintAll = () => { paintedMin = nowMin(); paintHeader(); paintAgenda(); paintTodo(); paintCalories(); paintDeadline(); paintNote(); };
+  const paintAll = () => { paintedMin = nowMin(); paintHeader(); paintAgenda(); paintTodo(); paintCalories(); paintDeadline(); paintOngoing(); paintNote(); };
 
   /* ---------- signed in / out ---------- */
   function applyAuth() {
@@ -1487,7 +1572,7 @@ const glass = (() => {
     const btn = $('[data-field="account"]'), label = out ? 'Sign in' : 'Account';
     btn.setAttribute('aria-label', label); btn.title = label;
     if (out) for (const k of Object.keys(tiles)) { tiles[k] = null; failed[k] = null; }
-    if (out) { dock('todo', 'To Do', 0); dock('calories', 'Calories', 0); dock('planner', 'Planner', 0); }
+    if (out) { dock('todo', 'To Do', 0); dock('calories', 'Calories', 0); dock('planner', 'Planner', 0); dock('ongoing', 'Ongoing', 0); }
     paintAll();
   }
 
@@ -1582,7 +1667,7 @@ const glass = (() => {
 })();
 </script>
 <script>
-// Offline copy of this page. Only over https (never on a local test copy); scope is this folder, so /todo/, /calories/ and /planner/ are never intercepted.
+// Offline copy of this page. Only over https (never on a local test copy); scope is this folder, so /todo/, /calories/, /planner/ and /ongoing/ are never intercepted.
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}); });
 }
