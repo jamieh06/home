@@ -9,7 +9,7 @@
    Each installed web app has its own storage, so a separately installed To Do never has the flag. */
 (function () {
   'use strict';
-  var KEY = 'home.openedApp', SESSION = 'home.session', APPS = /\/(todo|calories|planner|ongoing|careers|spending)\//, HOME = '../home/';
+  var KEY = 'home.openedApp', SESSION = 'home.session', APPS = /\/(todo|calories|planner|ongoing|careers|spending|keep-in-touch)\//, HOME = '../home/';
   var path = location.pathname, isHome = /\/home\/(index\.html)?$/.test(path), isApp = APPS.test(path);
 
   function read() {
